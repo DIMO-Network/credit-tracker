@@ -100,3 +100,17 @@ serviceMonitor:
   interval: 30s
 secret:
   enabled: true
+
+# Public entry on the shared Gateway (templates/httproute.yaml); the Ingress stays until the switch.
+route:
+  enabled: true
+  hostnames:
+  - credit-tracker.dev.dimo.zone
+  paths:
+  - path: /
+    type: PathPrefix
+  cors:
+    allowOrigins:
+    - https://app.dev.dimo.zone
+    - https://admin.dev.dimo.zone
+    allowCredentials: true
