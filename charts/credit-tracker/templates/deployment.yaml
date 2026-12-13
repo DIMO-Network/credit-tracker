@@ -48,7 +48,7 @@ spec:
                 fieldRef:
                   fieldPath: metadata.namespace
             - name: EXTERNAL_HOSTNAME
-              {{- $hostname := index .Values.ingress.annotations "external-dns.alpha.kubernetes.io/hostname" }}
+              {{- $hostname := index .Values.route.hostnames 0 }}
               value: {{ $hostname }}
           envFrom:
             - configMapRef:

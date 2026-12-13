@@ -13,21 +13,6 @@ env:
   VEHICLE_NFT_CONTRACT_ADDRESS: '0xbA5738a18d83D41847dfFbDC6101d37C69c9B0cF'
   JWT_KEY_SET_URL: https://auth.dimo.zone/keys
   DIMO_REGISTRY_CHAIN_ID: 137
-ingress:
-  enabled: true
-  className: nginx
-  annotations:
-    nginx.ingress.kubernetes.io/auth-tls-secret: ingress/cf-origin-ca
-    nginx.ingress.kubernetes.io/auth-tls-verify-client: 'on'
-    nginx.ingress.kubernetes.io/enable-cors: 'true'
-    nginx.ingress.kubernetes.io/cors-allow-origin: https://app.dimo.zone, https://admin.team.dimo.zone
-    external-dns.alpha.kubernetes.io/hostname: credit-tracker.dimo.zone
-  hosts:
-    - host: credit-tracker.dimo.zone
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-  tls: []
 resources:
   limits:
     cpu: 1
@@ -48,7 +33,7 @@ podDisruptionBudget:
 kafka:
   clusterName: kafka-prod-dimo-kafka
 
-# Public entry on the shared Gateway (templates/httproute.yaml); the Ingress stays until the switch.
+# Public entry on the shared Gateway (templates/httproute.yaml).
 route:
   enabled: true
   hostnames:
