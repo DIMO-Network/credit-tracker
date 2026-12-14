@@ -29,7 +29,8 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 podDisruptionBudget:
-  minAvailable: 1
+  # maxUnavailable, not minAvailable: with one replica, minAvailable 1 blocks every node drain.
+  maxUnavailable: 1
 kafka:
   clusterName: kafka-prod-dimo-kafka
 
