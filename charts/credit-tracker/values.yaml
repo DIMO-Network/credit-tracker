@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/credit-tracker
   pullPolicy: IfNotPresent
-  tag: ae46877
+  tag: 685a8af
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
@@ -74,7 +74,6 @@ nodeSelector: {}
 tolerations: []
 affinity: {}
 podDisruptionBudget:
-  # maxUnavailable, not minAvailable: with one replica, minAvailable 1 blocks every node drain.
   maxUnavailable: 1
 kafka:
   clusterName: kafka-dev-dimo-kafka
