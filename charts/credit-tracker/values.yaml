@@ -2,7 +2,7 @@ replicaCount: 1
 image:
   repository: dimozone/credit-tracker
   pullPolicy: IfNotPresent
-  tag: 4b1a0b2
+  tag: 89f62de
 imagePullSecrets: []
 nameOverride: ''
 fullnameOverride: ''
