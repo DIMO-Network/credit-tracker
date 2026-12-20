@@ -16,6 +16,7 @@ import (
 	"github.com/DIMO-Network/credit-tracker/internal/app"
 	"github.com/DIMO-Network/credit-tracker/internal/config"
 	"github.com/DIMO-Network/credit-tracker/pkg/migrations"
+	"github.com/DIMO-Network/server-garage/pkg/fibercommon"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/adaptor"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
@@ -109,6 +110,7 @@ func runGRPC(ctx context.Context, grpcServer *grpc.Server, addr string, group *e
 
 func CreateMonitoringServer(port string, logger *zerolog.Logger) *fiber.App {
 	monApp := fiber.New(fiber.Config{DisableStartupMessage: true})
+	monApp.Use(fibercommon.DecompressionLimit(0))
 
 	monApp.Get("/", func(*fiber.Ctx) error { return nil })
 	monApp.Get("/metrics", adaptor.HTTPHandler(promhttp.Handler()))
