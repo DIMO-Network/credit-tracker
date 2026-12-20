@@ -13,6 +13,7 @@ import (
 	"github.com/DIMO-Network/credit-tracker/internal/creditrepo"
 	"github.com/DIMO-Network/credit-tracker/internal/events"
 	ctgrpc "github.com/DIMO-Network/credit-tracker/pkg/grpc"
+	"github.com/DIMO-Network/server-garage/pkg/fibercommon"
 	"github.com/DIMO-Network/shared/pkg/db"
 	"github.com/DIMO-Network/shared/pkg/middleware/metrics"
 	"github.com/gofiber/fiber/v2"
@@ -44,6 +45,7 @@ func setupHttpServer(ctx context.Context, settings *config.Settings, ctrl *httph
 		},
 		DisableStartupMessage: true,
 	})
+	app.Use(fibercommon.DecompressionLimit(0))
 	logger := zerolog.Ctx(ctx)
 	app.Use(func(c *fiber.Ctx) error {
 		userCtx := logger.With().Str("httpPath", strings.TrimPrefix(c.Path(), "/")).
